@@ -17,6 +17,12 @@ def bach(F,K,sigma,T):
     t2 = sigma*np.sqrt(T) * norm.cdf((F-K)/(sigma*np.sqrt(T)))
     return t1 + t2
 
+def payoff(F_0,K,sigma,T,N,M):
+    sims = sim(F_0,T,sigma,N, M)
+    outcomes = np.zeros(M)
+    for i in range(M):
+        outcomes[i] = max(sims[-1,i]-K,0)
+    return np.mean(outcomes)
 
 
 def sim(F_0,T,sigma,N, M):
@@ -31,4 +37,7 @@ def sim(F_0,T,sigma,N, M):
 prices =sim(5,1,.2,1000,100)
 
 plt.plot(prices)
+
 plt.show()
+
+
